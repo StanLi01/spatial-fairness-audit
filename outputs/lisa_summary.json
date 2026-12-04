@@ -1,0 +1,12 @@
+{
+  "global_moran_I_residuals":0.361,
+  "global_moran_p_residuals":0.001,
+  "pct_tracts_fdr_significant_cluster":6.54,
+  "pct_high_minority_tracts_significant":8.7,
+  "pct_low_minority_tracts_significant":3.9,
+  "pct_high_poverty_tracts_significant":9.6,
+  "pct_low_poverty_tracts_significant":3.09,
+  "n_HH_hotspots_significant":569.0,
+  "pct_HH_hotspots_high_minority":80.84,
+  "pct_HH_hotspots_high_poverty":87.35
+}

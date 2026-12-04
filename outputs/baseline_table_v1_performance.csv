@@ -1,0 +1,19 @@
+Model,Task,Metric,Value
+Linear Regression,Regression,R2,0.6179
+Linear Regression,Regression,MAE,1.9472
+Linear Regression,Regression,RMSE,2.6486
+Random Forest,Regression,R2,0.6815
+Random Forest,Regression,MAE,1.7691
+Random Forest,Regression,RMSE,2.4181
+XGBoost,Regression,R2,0.7089
+XGBoost,Regression,MAE,1.6946
+XGBoost,Regression,RMSE,2.3115
+Logistic Regression,Classification,Accuracy,0.8425
+Logistic Regression,Classification,F1,0.7092
+Logistic Regression,Classification,AUC,0.9098
+Random Forest,Classification,Accuracy,0.8306
+Random Forest,Classification,F1,0.7403
+Random Forest,Classification,AUC,0.9192
+XGBoost,Classification,Accuracy,0.8575
+XGBoost,Classification,F1,0.7382
+XGBoost,Classification,AUC,0.9224

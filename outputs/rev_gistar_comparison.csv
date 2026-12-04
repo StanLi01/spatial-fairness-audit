@@ -1,0 +1,9 @@
+attr,feature,seeds,n_lisa_HH,n_gistar_hot,jaccard_HH_vs_hot,jaccard_any_sig
+race_ethnicity,EP_LIMENG,shared_seed,480,536,0.896,1.0
+race_ethnicity,EP_LIMENG,different_seed,480,621,0.764,0.812
+race_ethnicity,EP_NOVEH,shared_seed,774,828,0.935,1.0
+race_ethnicity,EP_NOVEH,different_seed,774,888,0.808,0.777
+income,EP_LIMENG,shared_seed,469,543,0.864,1.0
+income,EP_LIMENG,different_seed,469,668,0.67,0.796
+income,EP_NOVEH,shared_seed,666,733,0.909,1.0
+income,EP_NOVEH,different_seed,666,718,0.821,0.816

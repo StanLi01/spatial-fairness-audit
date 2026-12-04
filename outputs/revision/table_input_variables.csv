@@ -1,0 +1,19 @@
+Variable,Description (% of tract population/households),SVI theme / source,Role,Mean,SD,Missing before imputation (n)
+EP_POV150,Persons below 150% of the federal poverty line,1 Socioeconomic status,Protected attribute (income),21.89,14.89,0
+EP_UNEMP,Civilian labour force (16+) unemployed,1 Socioeconomic status,Predictor,5.63,4.59,12
+EP_HBURD,"Housing cost-burdened households (income < $75k, >30% of income on housing)",1 Socioeconomic status,Predictor,26.59,12.51,38
+EP_NOHSDP,Persons 25+ without a high-school diploma,1 Socioeconomic status,Predictor,11.47,10.05,1
+EP_UNINSUR,Civilian non-institutionalised persons without health insurance,1 Socioeconomic status,Predictor,8.98,7.53,1
+EP_AGE65,Persons aged 65 and older,2 Household characteristics,Predictor,17.26,9.03,0
+EP_AGE17,Persons aged 17 and younger,2 Household characteristics,Predictor,21.51,7.16,0
+EP_DISABL,Civilian non-institutionalised persons with a disability,2 Household characteristics,Predictor,13.43,6.24,1
+EP_SNGPNT,Single-parent households with children under 18,2 Household characteristics,Predictor,6.41,5.65,38
+EP_LIMENG,Persons 5+ who speak English ‘less than well’,2 Household characteristics,Predictor,4.04,6.72,0
+EP_MINRTY,Racial and ethnic minority persons (all except non-Hispanic White),3 Racial & ethnic minority status,Protected attribute (race/ethnicity),41.4,29.46,0
+EP_MUNIT,Housing units in structures with 10+ units,4 Housing type & transportation,Predictor,13.22,19.84,36
+EP_MOBILE,Mobile homes,4 Housing type & transportation,Predictor,6.04,11.1,36
+EP_CROWD,Occupied units with more people than rooms,4 Housing type & transportation,Predictor,3.68,5.46,38
+EP_NOVEH,Households with no vehicle available,4 Housing type & transportation,Predictor,8.48,11.87,38
+EP_GROUPQ,Persons living in group quarters,4 Housing type & transportation,Predictor,2.37,8.16,0
+DIABETES_CrudePrev,"Diagnosed diabetes among adults 18+ (crude prevalence, PLACES)",Outcome,Target (main),12.45,4.01,0
+BPHIGH_CrudePrev,"High blood pressure among adults 18+ (crude prevalence, PLACES)",Outcome,Target (replication),34.93,7.37,0

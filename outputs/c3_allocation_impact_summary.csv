@@ -1,0 +1,3 @@
+Protected Attribute,N Flip IN,N Flip OUT,Net change in flagged tracts,Pct-high-group among Flip IN,Pct-high-group among Flip OUT,Pct-high-group baseline rate (test set)
+race_ethnicity,440,271,169,49.55,100.0,54.96
+income,310,919,-609,0.0,98.48,52.92

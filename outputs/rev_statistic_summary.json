@@ -1,0 +1,17 @@
+{
+  "n_audit": 15935,
+  "moran_I_group_race_ethnicity": 0.6348,
+  "share_group1_race_ethnicity": 0.5498,
+  "pred_gap_race_ethnicity": 1.8012,
+  "sum_attr_gap_race_ethnicity": 1.8012,
+  "moran_I_group_income": 0.4275,
+  "share_group1_income": 0.5293,
+  "pred_gap_income": 3.7468,
+  "sum_attr_gap_income": 3.7468,
+  "const_orig_I_race_ethnicity": 0.6348,
+  "const_bal_phi_all_zero_race_ethnicity": true,
+  "const_orig_I_income": 0.4275,
+  "const_bal_phi_all_zero_income": true,
+  "pct_tracts_group_HH_race_ethnicity": 8.55,
+  "pct_tracts_group_HH_income": 2.24
+}

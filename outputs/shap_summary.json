@@ -1,0 +1,16 @@
+{
+  "shap_spatial_clustering":{
+    "race_ethnicity":{
+      "proxy_feature":"EP_LIMENG",
+      "global_moran_I":0.5103,
+      "global_moran_p":0.001,
+      "pct_fdr_significant_clusters":16.12
+    },
+    "income":{
+      "proxy_feature":"EP_HBURD",
+      "global_moran_I":0.4741,
+      "global_moran_p":0.001,
+      "pct_fdr_significant_clusters":18.19
+    }
+  }
+}

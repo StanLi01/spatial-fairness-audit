@@ -1,0 +1,9 @@
+Protected Attribute,Group,N,% of test set,Pct high-group (protected),Mean protected-attr value (%),Total population covered
+race_ethnicity,Flip IN (newly flagged high-risk),440,2.76,49.55,42.72,1630954
+race_ethnicity,Flip OUT (newly unflagged),271,1.7,100.0,78.98,950600
+race_ethnicity,Stable high-risk (unaffected),3903,24.46,70.74,60.03,13175575
+race_ethnicity,Overall test set (reference),15956,100.0,54.96,45.0,62812781
+income,Flip IN (newly flagged high-risk),310,1.94,0.0,13.58,1033932
+income,Flip OUT (newly unflagged),919,5.76,98.48,33.25,3393173
+income,Stable high-risk (unaffected),3255,20.4,90.23,39.54,10733002
+income,Overall test set (reference),15956,100.0,52.92,23.05,62812781

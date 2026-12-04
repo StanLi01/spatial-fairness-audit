@@ -1,0 +1,5 @@
+Protected Attribute,Stage,Demographic Parity Diff,Equalized Odds Diff,Accuracy,F1
+race_ethnicity,Baseline (XGBoost),0.1869,0.08,0.8575,0.7382
+race_ethnicity,"Mitigated (ThresholdOptimizer, EO constraint)",0.1499,0.0583,0.8442,0.7191
+income,Baseline (XGBoost),0.4108,0.282,0.8575,0.7382
+income,"Mitigated (ThresholdOptimizer, EO constraint)",0.2642,0.0508,0.8322,0.6682

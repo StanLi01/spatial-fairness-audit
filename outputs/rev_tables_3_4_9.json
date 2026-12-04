@@ -1,0 +1,116 @@
+{
+ "versions": [
+  "3.4.1",
+  "0.15.0",
+  "1.9.1"
+ ],
+ "baseline_flagged": 4174,
+ "race_ethnicity": {
+  "baseline": {
+   "demographic_parity_diff": 0.1869,
+   "equalized_odds_diff": 0.08
+  },
+  "seeds": [
+   {
+    "seed": 42,
+    "flip_in": 440,
+    "flip_out": 271,
+    "pct_hi_in": 49.55,
+    "pct_hi_out": 100.0,
+    "demographic_parity_diff": 0.1499,
+    "equalized_odds_diff": 0.0583
+   },
+   {
+    "seed": 1,
+    "flip_in": 447,
+    "flip_out": 274,
+    "pct_hi_in": 50.11,
+    "pct_hi_out": 100.0,
+    "demographic_parity_diff": 0.1501,
+    "equalized_odds_diff": 0.0598
+   },
+   {
+    "seed": 2,
+    "flip_in": 444,
+    "flip_out": 295,
+    "pct_hi_in": 49.55,
+    "pct_hi_out": 100.0,
+    "demographic_parity_diff": 0.1471,
+    "equalized_odds_diff": 0.0569
+   },
+   {
+    "seed": 3,
+    "flip_in": 420,
+    "flip_out": 296,
+    "pct_hi_in": 46.9,
+    "pct_hi_out": 100.0,
+    "demographic_parity_diff": 0.1445,
+    "equalized_odds_diff": 0.054
+   },
+   {
+    "seed": 4,
+    "flip_in": 426,
+    "flip_out": 286,
+    "pct_hi_in": 47.42,
+    "pct_hi_out": 100.0,
+    "demographic_parity_diff": 0.1461,
+    "equalized_odds_diff": 0.0519
+   }
+  ],
+  "baseline_pct_hi": 54.96
+ },
+ "income": {
+  "baseline": {
+   "demographic_parity_diff": 0.4108,
+   "equalized_odds_diff": 0.282
+  },
+  "seeds": [
+   {
+    "seed": 42,
+    "flip_in": 310,
+    "flip_out": 919,
+    "pct_hi_in": 0.0,
+    "pct_hi_out": 98.48,
+    "demographic_parity_diff": 0.2642,
+    "equalized_odds_diff": 0.0508
+   },
+   {
+    "seed": 1,
+    "flip_in": 288,
+    "flip_out": 916,
+    "pct_hi_in": 0.0,
+    "pct_hi_out": 98.8,
+    "demographic_parity_diff": 0.2668,
+    "equalized_odds_diff": 0.0534
+   },
+   {
+    "seed": 2,
+    "flip_in": 297,
+    "flip_out": 915,
+    "pct_hi_in": 0.0,
+    "pct_hi_out": 98.91,
+    "demographic_parity_diff": 0.2654,
+    "equalized_odds_diff": 0.0525
+   },
+   {
+    "seed": 3,
+    "flip_in": 298,
+    "flip_out": 914,
+    "pct_hi_in": 0.0,
+    "pct_hi_out": 98.91,
+    "demographic_parity_diff": 0.2654,
+    "equalized_odds_diff": 0.0531
+   },
+   {
+    "seed": 4,
+    "flip_in": 308,
+    "flip_out": 920,
+    "pct_hi_in": 0.0,
+    "pct_hi_out": 98.37,
+    "demographic_parity_diff": 0.2646,
+    "equalized_odds_diff": 0.0513
+   }
+  ],
+  "baseline_pct_hi": 52.92
+ }
+}

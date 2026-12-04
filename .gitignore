@@ -1,0 +1,19 @@
+# Raw and derived data (large, publicly re-downloadable -- see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Outputs (tables, figures, JSON summaries) are committed so results can be checked
+# without rerunning; run_all.sh regenerates them.
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store

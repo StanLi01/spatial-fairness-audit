@@ -1,0 +1,7 @@
+Model,Protected Attribute,Demographic Parity Diff,Equalized Odds Diff
+Logistic Regression,race_ethnicity,0.2048,0.1336
+Logistic Regression,income,0.4108,0.2769
+Random Forest,race_ethnicity,0.2361,0.1286
+Random Forest,income,0.5317,0.3136
+XGBoost,race_ethnicity,0.1869,0.08
+XGBoost,income,0.4108,0.282

@@ -1,0 +1,62 @@
+{
+ "EP_HBURD x income": {
+  "rho_C_injected": [
+   0.489,
+   1.8372078776205317e-19
+  ],
+  "rho_C_total": [
+   0.413,
+   8.183389794153109e-14
+  ],
+  "rho_A": [
+   -0.198,
+   0.0005648092706460143
+  ],
+  "rho_flags": [
+   -0.183,
+   0.00143246543181871
+  ],
+  "share_targeted_gt_placebo_C": 0.967,
+  "ratio_targeted_over_placebo_C": {
+   "1.0": 1.35,
+   "2.0": 2.28,
+   "4.0": 5.2
+  },
+  "share_targeted_gt_placebo_A": 0.087,
+  "ratio_targeted_over_placebo_A": {
+   "1.0": 0.85,
+   "2.0": 0.66,
+   "4.0": 0.55
+  }
+ },
+ "EP_NOVEH x race_ethnicity": {
+  "rho_C_injected": [
+   0.256,
+   7.0826752590413396e-06
+  ],
+  "rho_C_total": [
+   0.127,
+   0.02751857229217039
+  ],
+  "rho_A": [
+   -0.087,
+   0.13463449396335372
+  ],
+  "rho_flags": [
+   -0.612,
+   3.432635191892199e-32
+  ],
+  "share_targeted_gt_placebo_C": 0.967,
+  "ratio_targeted_over_placebo_C": {
+   "1.0": 1.16,
+   "2.0": 1.33,
+   "4.0": 1.51
+  },
+  "share_targeted_gt_placebo_A": 0.26,
+  "ratio_targeted_over_placebo_A": {
+   "1.0": 0.95,
+   "2.0": 1.02,
+   "4.0": 1.03
+  }
+ }
+}
