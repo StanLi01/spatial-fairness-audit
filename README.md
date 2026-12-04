@@ -4,24 +4,25 @@ Reproducible code for a fairness-auditing framework that couples XAI (SHAP) attr
 
 Applied here to a national census-tract-level health-risk model built on CDC PLACES and CDC/ATSDR SVI data (n = 78,638 tracts).
 
-> This repository accompanies an anonymized paper submission. Author identity has been removed from all files for double-blind review.
+> Code for the paper *Spatially-Aware Fairness Auditing for Explainable GeoAI* (revised version, after peer review). Archived at Zenodo: https://doi.org/10.5281/zenodo.24814505
 
 ## What's here
 
 ```
 notebooks/
   01_data_baseline_mitigation.ipynb   # load/clean/join, spatial-block split, baseline models,
-                                       # aggregate fairness, bias mitigation -> Baseline Table v1
+                                       # aggregate fairness, bias mitigation
   02_lisa_spatial_analysis.ipynb      # Local Moran's I / LISA on model residuals (C1)
   03_shap_analysis.ipynb              # SHAP attributions + spatial clustering of proxy features (C1)
   04_audit_module.ipynb               # SHAP-disparity audit statistic, feature ranking,
                                        # fairness breakdown maps (C2 -- methodological core)
-  05_injection_harness.ipynb          # semi-synthetic bias-injection detection-power validation (C2),
-                                       # resolved at N=50 replicates/effect-size level (paper Table 6/Fig 5)
+  05_injection_harness.ipynb          # LEGACY known-feature injection harness (income only, 200 replicates);
+                                       # superseded by the blind/placebo harness (script 11); optional
 scripts/
   06_c3_allocation_impact.py          # top-k flip / demographic-profile allocation analysis (C3)
   07_c3_robustness.py                 # weights-matrix / scale / SHAP-background robustness (C3)
-  08_robustness_outcome_and_maup.py   # second-outcome replication + county-level MAUP check (paper Table 9)
+  08_robustness_outcome_and_maup.py   # second-outcome replication + county-level MAUP check (robustness table)
+  09-18_revision_*.py                 # revision analyses -- see section below
 src/
   audit_lib.py                        # shared spatial-audit statistics (imported by notebooks/scripts)
 data/
@@ -38,37 +39,39 @@ python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then download the three raw data files per `data/README.md` and place them in `data/raw/`.
+Then download the raw data files per `data/README.md` and place them in `data/raw/`.
 
 ## One-command reproduction
 
 ```bash
 chmod +x run_all.sh
-./run_all.sh
+./run_all.sh          # full pipeline, including the ~45 min blind-injection run (script 11)
+./run_all.sh --fast   # skips the legacy notebook 05 and script 11 (reuses shipped injection outputs)
 ```
 
-Runs all five notebooks in order followed by the three C3/robustness scripts. This has been verified end-to-end against real data (not just asserted): notebooks 01 and 02 were re-run from a clean checkout during preparation of this release, and their outputs matched the paper's reported numbers exactly (e.g. `lisa_summary.json`: Global Moran's I = 0.361, 6.54% FDR-significant clusters, 80.84%/87.35% high-minority/high-poverty hotspot composition).
+Runs notebooks 01-04, scripts 06-08 and the revision scripts 09-18. Notebooks 01 and 02 were re-run from a clean checkout and matched the paper's reported numbers (`lisa_summary.json`: Global Moran's I = 0.361, 6.54% FDR-significant clusters, 80.84%/87.35% high-minority/high-poverty hotspot composition).
 
 **A note on paths**, since this tripped us up once already: `jupyter nbconvert --execute` runs each notebook with its *own* directory (`notebooks/`) as the working directory, not the directory `run_all.sh` is invoked from. All notebook-internal paths are therefore `../`-relative (e.g. `../data/processed`, `../src`). The `scripts/` are invoked directly with `python` from the repo root and use repo-root-relative paths instead, since they inherit the shell's actual working directory. If you add a new notebook, follow the `../` convention; if you add a new script, don't.
 
-See the comment block at the top of `run_all.sh` for expected runtime — notebook 05 (the injection harness, 200 replicates) is the slow step on a single-core machine, roughly 15 minutes.
+Script 11 (blind and placebo injection, 600 replicates) is the slow step, about 45 minutes on two cores.
 
 ## The core method
 
-For a fitted model, a binary protected-group indicator `group_i`, and the SHAP attribution `SHAP_i(f)` of feature `f` for spatial unit `i`, the audit statistic is:
+For a fitted model, a binary protected-group indicator `g_i` and the SHAP attribution `SHAP_i(f)` of feature `f` for tract `i`, the audit statistic is group-balanced and centred:
 
 ```
-phi_i(f) = SHAP_i(f) * (2 * group_i - 1)
+phi_i(f) = (SHAP_i(f) - mu_k(f)) * omega_i,     omega_i = g_i / pi_{1,k} - (1 - g_i) / pi_{0,k}
 ```
 
-Positive `phi_i(f)` means feature `f` is pushing unit `i`'s prediction in the direction that *widens* the gap between protected and reference groups at that location. Testing the spatial distribution of `phi` via Local Moran's I / Getis-Ord Gi* (permutation-tested, FDR-corrected) reveals **where** and **through which feature** a model's unfairness concentrates — something an aggregate fairness score cannot show.
+where `pi_{1,k}`, `pi_{0,k}` are the group shares (within stratum `k` when conditioned on the outcome). Its mean equals the between-group difference in mean attribution, so summed over features it decomposes the between-group prediction gap; the outcome-conditioned form decomposes group differences in mean scores within outcome strata (related to, but not equivalent to, equalized odds for binary decisions). Its spatial distribution is tested with Local Moran's I (permutation-tested, Benjamini-Hochberg FDR) to show **where** and **through which feature** disparity concentrates. Getis-Ord Gi* is a supporting check (script 18); it is defined for non-negative values, so it is applied to the shifted statistic. Clustering is compared with a geography-preserving null that holds the map of group membership fixed (script 09).
 
-## Known limitations (see paper §5 for the full list)
+## Known limitations (see the paper's Discussion for the full list)
 
-- Spatial weights are currently built on cartographic (1:500,000 generalized) boundary files; validating against full-resolution TIGER/Line geometries is a recommended next step before treating results as final.
-- The bias-injection harness (notebook 05) validates one injected feature (`EP_HBURD`) and one protected attribute (income) at a resolved sample size (N=50 replicates/level). Extending this to additional features and to the race/ethnicity attribute is a natural next step.
-- Results are demonstrated on two outcome variables (diabetes and hypertension prevalence, script 08) and one country/geography (U.S. census tracts). The county-level MAUP check in script 08 shows the global spatial-autocorrelation signal persists at a coarser areal unit, but local cluster-level significance was not established at that scale — this is reported as a partial, not complete, robustness result.
-- CDC PLACES outcome estimates are themselves produced by a small-area model (MRP) whose covariates partially overlap with our predictor set; see the paper's Discussion for the full treatment of this issue.
+- Spatial weights are built on cartographic (1:500,000 generalized) boundary files; full-resolution TIGER/Line geometries are a recommended check.
+- Validation is semi-synthetic (blind and placebo-controlled injection, script 11). It shows detection under controlled conditions, not a real-world ground truth for bias.
+- Two outcomes (diabetes, hypertension) and one geography (U.S. census tracts). The county-level MAUP check (script 08) is a partial robustness result.
+- The allocation analysis changes model-predicted eligibility under a simulated scenario; it does not establish any actual withdrawal of services.
+- CDC PLACES estimates come from a small-area model (MRP) whose covariates partly overlap with the predictors; see the paper's Discussion.
 
 ## License
 
@@ -76,7 +79,7 @@ Code released under the MIT License (see `LICENSE`). The underlying CDC PLACES, 
 
 ## Citation
 
-Citation details withheld pending double-blind review; will be added upon acceptance.
+Please cite the paper and the archived code: https://doi.org/10.5281/zenodo.24814505 (see `CITATION.cff`).
 
 ## Revision analyses (response to reviewers)
 

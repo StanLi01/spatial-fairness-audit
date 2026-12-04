@@ -8,14 +8,9 @@
 # Prerequisite: place the three raw data files in data/raw/ per data/README.md,
 # and `pip install -r requirements.txt` (a virtualenv is recommended).
 #
-# Expected runtime: notebooks 01-04 run in a few minutes each. Notebook 05
-# (bias-injection harness) is the slow step -- it runs Local Moran's I many
-# times in a single continuous process to amortize a one-time ~25s JIT
-# compilation cost, and at its checked-in configuration (50 Monte Carlo
-# replicates/effect-size level, 200 replicates total -- the resolved scale
-# reported in the paper's Table 6 / Figure 5) takes roughly 15 minutes on a
-# single CPU core. This is a substantial increase from an earlier 6-rep/level
-# pilot; see the paper's Section 4.3 for why the larger run was necessary.
+# Expected runtime: notebooks 01-04 run in a few minutes each. The slow steps are
+# the legacy notebook 05 (~15 min) and script 11, the blind and placebo injection
+# experiment (600 replicates, ~45 min on two cores). Use --fast to skip both.
 #
 # Note on paths: `jupyter nbconvert --execute` runs each notebook with its
 # OWN directory (notebooks/) as the working directory, not the directory
@@ -52,7 +47,7 @@ jupyter nbconvert --to notebook --execute --inplace \
   notebooks/04_audit_module.ipynb
 
 if [[ $FAST -eq 0 ]]; then
-echo "=== [5/8] Legacy known-feature injection harness (original submission) -- slow step ==="
+echo "=== [5/8] Legacy known-feature injection harness (superseded by script 11) -- optional ==="
 jupyter nbconvert --to notebook --execute --inplace \
   --ExecutePreprocessor.timeout=3600 \
   notebooks/05_injection_harness.ipynb

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Spatially-Aware Fairness Auditing for Explainable GeoAI: code"
+authors:
+  - family-names: Osondu
+    given-names: Stanley
+  - family-names: Olukola
+    given-names: Oluseyi
+  - family-names: Rahimi
+    given-names: Nick
+doi: 10.5281/zenodo.24814505
+repository-code: "https://github.com/StanLi01/spatial-fairness-audit"
+license: MIT
